@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Letter Orbit — catch the letters, spell the word</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<main id="app" class="screen-start">
+  <!-- ============ TOP BAR (score, round, timer, lives) ============ -->
+  <header id="hud" hidden>
+    <div class="hud-block"><span class="hud-label">ROUND</span><span id="hud-round">1 / 5</span></div>
+    <div class="hud-block"><span class="hud-label">SCORE</span><span id="hud-score">0</span></div>
+    <div class="hud-block timer-block"><span class="hud-label">TIME</span>
+      <div id="timer-track"><div id="timer-fill"></div><span id="hud-time">60</span></div>
+    </div>
+    <div class="hud-block"><span class="hud-label">LIVES</span><span id="hud-lives" aria-label="lives">&#9733;&#9733;&#9733;</span></div>
+  </header>
+
+  <!-- ============ START / HOW TO PLAY ============ -->
+  <section id="screen-start" class="screen">
+    <p class="kicker">A WORD GAME WITH GRAVITY</p>
+    <h1>LETTER<br>ORBIT</h1>
+    <p class="tagline">Letters drift around a planet. Catch them in order,<br>
+    spell the word — before they burn up.</p>
+    <div class="howto">
+      <h2>HOW TO PLAY</h2>
+      <ol>
+        <li><b>READ the target word</b> in the tray at the bottom of the orbit field.</li>
+        <li><b>CLICK a letter tile</b> — or press its <b>key</b> — to lock in the <b>next</b> letter of the word.</li>
+        <li><b>THE TWIST:</b> letters never sit still. Every tile rides its own orbit, and each one <b>burns up</b> after a few seconds (watch its ring shrink). A burned letter respawns somewhere new — maybe the one you need.</li>
+        <li>Wrong letter? You lose a life. <b>3 mistakes</b> and the run ends. Beat the <b>60-second</b> clock each round.</li>
+        <li>Finish all <b>5 rounds</b> — words get longer, orbits get faster. Combos pay extra: spell letters back-to-back without a miss.</li>
+      </ol>
+      <p class="controls"><b>CONTROLS</b> &nbsp; Mouse: click a letter tile &nbsp;·&nbsp; Keyboard: press the letter key &nbsp;·&nbsp; <kbd>Enter</kbd> start &nbsp;·&nbsp; <kbd>R</kbd> play again</p>
+    </div>
+    <button id="btn-start" class="big-btn">▶ &nbsp;LAUNCH — START ROUND 1</button>
+    <p class="footnote">No install, no network, no account. One run: 5 rounds, about 3 minutes.</p>
+  </section>
+
+  <!-- ============ PLAY ============ -->
+  <section id="screen-play" class="screen" hidden>
+    <div id="target-bar">
+      <span class="target-label">SPELL THIS WORD</span>
+      <div id="word-slots" aria-label="target word slots"></div>
+      <span id="round-word-hint"></span>
+    </div>
+    <div id="orbit-field" aria-label="orbit field">
+      <div class="orbit-ring ring-1"></div>
+      <div class="orbit-ring ring-2"></div>
+      <div class="orbit-ring ring-3"></div>
+      <div id="planet" title="The planet">&#127758;</div>
+      <div id="tiles"></div>
+    </div>
+    <div id="feedback" role="status">Click the first letter of the word!</div>
+    <div id="combo-line"><span id="combo-text"></span><span id="next-letter-hint"></span></div>
+  </section>
+
+  <!-- ============ END ============ -->
+  <section id="screen-end" class="screen" hidden>
+    <p class="kicker" id="end-kicker">RUN COMPLETE</p>
+    <h1 id="end-title">ORBIT MASTER</h1>
+    <p id="end-summary" class="tagline"></p>
+    <div class="score-card">
+      <div><span class="hud-label">FINAL SCORE</span><span id="end-score">0</span></div>
+      <div><span class="hud-label">WORDS SPELLED</span><span id="end-words">—</span></div>
+      <div><span class="hud-label">BEST COMBO</span><span id="end-combo">—</span></div>
+    </div>
+    <ul id="end-word-list"></ul>
+    <button id="btn-again" class="big-btn">↻ &nbsp;PLAY AGAIN</button>
+    <p class="footnote">Tip: long words pay more — a 7-letter word with a full combo is worth 1,000+ points.</p>
+  </section>
+</main>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
